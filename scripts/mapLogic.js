@@ -5,11 +5,11 @@ const exitTile = "E";
 const pathTile = ".";
 const chestTile = "c";
 const monsterTile = "m";
-const emptyTile = "n";
+const emptyTile = "-";
 
 let mapArray = [];
-let startCoords;
-let exitCoords;
+let startCoords = {};
+let exitCoords = {};
 
 const createMapArray = (height, width) => {
     for (let y = 0; y < height; y++) {
@@ -34,70 +34,64 @@ const createOuterWalls = () => {
 };
 
 const createExit = () => {
-    let y;
-    let x;
     let min = 1;
     let maxY = mapArray.length - 2;
     let maxX = mapArray[0].length - 2;
 
     switch (Math.floor(Math.random() * 4)) {
         case 0:
-            y = 0;
-            x = Math.floor(Math.random() * (maxX - min + 1)) + min;
+            exitCoords.y = 0;
+            exitCoords.x = Math.floor(Math.random() * (maxX - min + 1)) + min;
             break;
 
         case 1:
-            y = mapArray.length - 1;
-            x = Math.floor(Math.random() * (maxX - min + 1)) + min;
+            exitCoords.y = mapArray.length - 1;
+            exitCoords.x = Math.floor(Math.random() * (maxX - min + 1)) + min;
             break;
 
         case 2:
-            y = Math.floor(Math.random() * (maxY - min + 1)) + min;
-            x = 0;
+            exitCoords.y = Math.floor(Math.random() * (maxY - min + 1)) + min;
+            exitCoords.x = 0;
             break;
 
         case 3:
-            y = Math.floor(Math.random() * (maxY - min + 1)) + min;
-            x = mapArray[0].length - 1;
+            exitCoords.y = Math.floor(Math.random() * (maxY - min + 1)) + min;
+            exitCoords.x = mapArray[0].length - 1;
             break;
     }
 
-    console.log(`exit placed at y: ${y} and x: ${x}`);
+    console.log(`exit placed at y: ${exitCoords.y} and x: ${exitCoords.x}`);
 
-    mapArray[y][x] = exitTile;
-    exitCoords = [y, x];
+    mapArray[exitCoords.y][exitCoords.x] = exitTile;
 };
 
-const isWall = (direction, y, x) => {
+/* const isWall = (direction, y, x) => {
     switch (direction) {
         case "left":
-            if (mapArray[y][x - 1] === wallTile) {
-                return true;
-            } else {
-                return false;
-            }
+            return mapArray[y][x - 1] === wallTile ? true : false;
         case "right":
-            if (mapArray[y][x + 1] === wallTile) {
-                return true;
-            } else {
-                return false;
-            }
+            return mapArray[y][x + 1] === wallTile ? true : false;
         case "up":
-            if (mapArray[y - 1][x] === wallTile) {
-                return true;
-            } else {
-                return false;
-            }
+            return mapArray[y - 1][x] === wallTile ? true : false;
         case "down":
-            if (mapArray[y + 1][x] === wallTile) {
-                return true;
-            } else {
-                return false;
-            }
+            return mapArray[y + 1][x] === wallTile ? true : false;
+    }
+}; */
+
+const adjacentTile = (direction, tile) => {
+    switch (direction) {
+        case "left":
+            return mapArray[tile.y][tile.x - 1];
+        case "right":
+            return mapArray[tile.y][tile.x + 1];
+        case "up":
+            return mapArray[tile.y - 1][tile.x];
+        case "down":
+            return mapArray[tile.y + 1][tile.x];
     }
 };
 
-const isExit = (direction, y, x) => {
+/* const isExit = (direction, y, x) => {
     switch (direction) {
         case "left":
             if (mapArray[y][x - 1] === exitTile) {
@@ -124,15 +118,17 @@ const isExit = (direction, y, x) => {
                 return false;
             }
     }
-};
+}; */
 
 const createPath = () => {
     let isFirstMove = true;
     let dir;
     let lastSpot;
-    let y = exitCoords[0];
-    let x = exitCoords[1];
-    let furthest = [];
+    let currentTile = {
+        y: exitCoords.y,
+        x: exitCoords.x,
+    };
+    let furthest = {};
     let diffScore;
     let tileAmount = Math.floor(
         0.8 * ((mapArray.length - 2) * (mapArray[0].length - 2)),
@@ -177,14 +173,15 @@ const createPath = () => {
                 }
             } while (
                 dir === lastSpot ||
-                isWall(dir, y, x) ||
-                isExit(dir, y, x)
+                adjacentTile(dir, currentTile) === wallTile ||
+                adjacentTile(dir, currentTile) === exitTile ||
+                adjacentTile(dir, currentTile) === undefined
             );
         } else {
-            exitCoords[0] === 0 ? (dir = "down") : "";
-            exitCoords[0] === mapArray.length - 1 ? (dir = "up") : "";
-            exitCoords[1] === 0 ? (dir = "right") : "";
-            exitCoords[1] === mapArray[0].length - 1 ? (dir = "left") : "";
+            exitCoords.y === 0 ? (dir = "down") : "";
+            exitCoords.y === mapArray.length - 1 ? (dir = "up") : "";
+            exitCoords.x === 0 ? (dir = "right") : "";
+            exitCoords.x === mapArray[0].length - 1 ? (dir = "left") : "";
 
             isFirstMove = false;
         }
@@ -194,25 +191,25 @@ const createPath = () => {
         let yDiff;
         let xDiff;
 
-        if (y > exitCoords[0]) {
-            yDiff = y - exitCoords[0];
-        } else if (y < exitCoords[0]) {
-            yDiff = exitCoords[0] - y;
+        if (currentTile.y > exitCoords.y) {
+            yDiff = currentTile.y - exitCoords.y;
+        } else if (currentTile.y < exitCoords.y) {
+            yDiff = exitCoords.y - currentTile.y;
         } else {
             yDiff = 0;
         }
 
-        if (x > exitCoords[1]) {
-            xDiff = x - exitCoords[1];
-        } else if (y < exitCoords[1]) {
-            xDiff = exitCoords[1] - x;
+        if (currentTile.x > exitCoords.x) {
+            xDiff = currentTile.x - exitCoords.x;
+        } else if (currentTile.y < exitCoords.x) {
+            xDiff = exitCoords.x - currentTile.x;
         } else {
             xDiff = 0;
         }
 
         if (!diffScore || xDiff + yDiff > diffScore) {
-            furthest[0] = y;
-            furthest[1] = x;
+            furthest.y = currentTile.y;
+            furthest.x = currentTile.x;
             diffScore = xDiff + yDiff;
         }
     };
@@ -224,32 +221,27 @@ const createPath = () => {
 
             switch (dir) {
                 case "left":
-                    x--;
+                    currentTile.x--;
                     break;
                 case "right":
-                    x++;
+                    currentTile.x++;
                     break;
                 case "up":
-                    y--;
+                    currentTile.y--;
                     break;
                 case "down":
-                    y++;
+                    currentTile.y++;
                     break;
             }
 
             checkFurthestFromExit();
-
-            if (i === tileAmount) {
-                mapArray[furthest[0]][furthest[1]] = startTile;
-                startCoords = furthest;
-            }
-
-            mapArray[y][x] = pathTile;
+            mapArray[currentTile.y][currentTile.x] = pathTile;
         }
     };
 
     const placeStart = () => {
-        mapArray[furthest[0]][furthest[1]] = startTile;
+        Object.assign(startCoords, furthest);
+        mapArray[startCoords.y][startCoords.x] = startTile;
     };
 
     const fillWalls = () => {
@@ -299,13 +291,9 @@ const createMap = (height = 5, width = 5) => {
     createMapArray(height, width);
     createOuterWalls();
     createExit();
-    //create path from exit to start
     createPath();
     console.log(mapArray);
     printMap();
-    //add branches from the main path that are between 1-5 tiles long
-    //add chests on spots surrounded by 3 tiles (so it doesn't block the way)
-    //add monsters on random spots. The amount is based on the map size
 };
 
 createMap(15, 15);

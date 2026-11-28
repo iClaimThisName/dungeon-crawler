@@ -1,4 +1,4 @@
-let playerPos = startCoords;
+let pos = startCoords;
 let gameWon = false;
 let steps = 0;
 
@@ -32,17 +32,17 @@ const setVisibleTiles = () => {
     };
 
     const tiles = [
-        [playerPos[0], playerPos[1]],
+        [pos.y, pos.x],
         //direct connection
-        [playerPos[0], playerPos[1] - 1],
-        [playerPos[0], playerPos[1] + 1],
-        [playerPos[0] - 1, playerPos[1]],
-        [playerPos[0] + 1, playerPos[1]],
+        [pos.y, pos.y - 1],
+        [pos.y, pos.y + 1],
+        [pos.y - 1, pos.y],
+        [pos.y + 1, pos.y],
         //corners
-        [playerPos[0] - 1, playerPos[1] - 1, "corner"],
-        [playerPos[0] - 1, playerPos[1] + 1, "corner"],
-        [playerPos[0] + 1, playerPos[1] - 1, "corner"],
-        [playerPos[0] + 1, playerPos[1] + 1, "corner"],
+        [pos.y - 1, pos.y - 1, "corner"],
+        [pos.y - 1, pos.y + 1, "corner"],
+        [pos.y + 1, pos.y - 1, "corner"],
+        [pos.y + 1, pos.y + 1, "corner"],
     ];
 
     for (element in tiles) {
@@ -59,7 +59,7 @@ const setVisibleTiles = () => {
         }
 
         //set color of tile
-        if (thisTile[0] === playerPos[0] && thisTile[1] === playerPos[1]) {
+        if (thisTile[0] === pos.y && thisTile[1] === pos.x) {
             map.children[getChildNum(thisTile[0], thisTile[1])].style.color =
                 colorMain;
             map.children[getChildNum(thisTile[0], thisTile[1])].style.zIndex =
@@ -67,7 +67,7 @@ const setVisibleTiles = () => {
             continue;
         }
 
-        if (thisTile[0] === exitCoords[0] && thisTile[1] === exitCoords[1]) {
+        if (thisTile[0] === exitCoords.y && thisTile[1] === exitCoords.x) {
             map.children[getChildNum(thisTile[0], thisTile[1])].style.color =
                 colorMain;
             map.children[getChildNum(thisTile[0], thisTile[1])].style.zIndex =
@@ -140,96 +140,96 @@ const movePlayer = (dir) => {
     if (!gameWon) {
         switch (dir) {
             case "start":
-                mapArray[playerPos[0]][playerPos[1]] = player;
+                mapArray[pos.y][pos.x] = player;
                 logAction("start");
                 break;
 
             case "left":
-                if (isWall(dir, playerPos[0], playerPos[1])) {
+                if (adjacentTile(dir, pos) == wallTile) {
                     logAction("object");
                     break;
                 }
 
-                if (isExit(dir, playerPos[0], playerPos[1])) {
-                    mapArray[playerPos[0]][playerPos[1]] = pathTile;
-                    playerPos[1] = playerPos[1] - 1;
+                if (adjacentTile(dir, pos) == exitTile) {
+                    mapArray[pos.y][pos.x] = pathTile;
+                    pos.x = pos.x - 1;
                     steps++;
                     logAction(dir);
                     setWin();
                     break;
                 }
 
-                mapArray[playerPos[0]][playerPos[1]] = pathTile;
-                playerPos[1] = playerPos[1] - 1;
+                mapArray[pos.y][pos.x] = pathTile;
+                pos.x = pos.x - 1;
                 steps++;
                 logAction(dir);
                 break;
 
             case "right":
-                if (isWall(dir, playerPos[0], playerPos[1])) {
+                if (adjacentTile(dir, pos) == wallTile) {
                     logAction("object");
                     break;
                 }
 
-                if (isExit(dir, playerPos[0], playerPos[1])) {
-                    mapArray[playerPos[0]][playerPos[1]] = pathTile;
-                    playerPos[1] = playerPos[1] + 1;
+                if (adjacentTile(dir, pos) == exitTile) {
+                    mapArray[pos.y][pos.x] = pathTile;
+                    pos.x = pos.x + 1;
                     steps++;
                     logAction(dir);
                     setWin();
                     break;
                 }
 
-                mapArray[playerPos[0]][playerPos[1]] = pathTile;
-                playerPos[1] = playerPos[1] + 1;
+                mapArray[pos.y][pos.x] = pathTile;
+                pos.x = pos.x + 1;
                 steps++;
                 logAction(dir);
                 break;
 
             case "up":
-                if (isWall(dir, playerPos[0], playerPos[1])) {
+                if (adjacentTile(dir, pos) == wallTile) {
                     logAction("object");
                     break;
                 }
 
-                if (isExit(dir, playerPos[0], playerPos[1])) {
-                    mapArray[playerPos[0]][playerPos[1]] = pathTile;
-                    playerPos[0] = playerPos[0] - 1;
+                if (adjacentTile(dir, pos) == exitTile) {
+                    mapArray[pos.y][pos.x] = pathTile;
+                    pos.y = pos.y - 1;
                     steps++;
                     logAction(dir);
                     setWin();
                     break;
                 }
 
-                mapArray[playerPos[0]][playerPos[1]] = pathTile;
-                playerPos[0] = playerPos[0] - 1;
+                mapArray[pos.y][pos.x] = pathTile;
+                pos.y = pos.y - 1;
                 steps++;
                 logAction(dir);
                 break;
 
             case "down":
-                if (isWall(dir, playerPos[0], playerPos[1])) {
+                if (adjacentTile(dir, pos) == wallTile) {
                     logAction("object");
                     break;
                 }
 
-                if (isExit(dir, playerPos[0], playerPos[1])) {
-                    mapArray[playerPos[0]][playerPos[1]] = pathTile;
-                    playerPos[0] = playerPos[0] + 1;
+                if (adjacentTile(dir, pos) == exitTile) {
+                    mapArray[pos.y][pos.x] = pathTile;
+                    pos.y = pos.y + 1;
                     steps++;
                     logAction(dir);
                     setWin();
                     break;
                 }
 
-                mapArray[playerPos[0]][playerPos[1]] = pathTile;
-                playerPos[0] = playerPos[0] + 1;
+                mapArray[pos.y][pos.x] = pathTile;
+                pos.y = pos.y + 1;
                 steps++;
                 logAction(dir);
                 break;
         }
 
-        mapArray[playerPos[0]][playerPos[1]] = player;
+        mapArray[pos.y][pos.x] = player;
         printMap();
         setVisibleTiles();
         updateSteps();
