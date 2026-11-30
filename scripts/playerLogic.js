@@ -42,17 +42,13 @@ const setVisibleTiles = (radius = 1) => {
             let x_left = pos.x - range + column;
             let x_right = pos.x + range - column;
 
-            if (y < 0 || y > mapArray.length - 1) {
-                continue;
-            }
+            if (y < 0 || y > mapArray.length - 1) continue;
 
-            if (!(x_left < 0) && !(x_left > mapArray[0].length - 1)) {
+            if (!(x_left < 0) && !(x_left > mapArray[0].length - 1))
                 visibleTiles.push({ y: y, x: x_left });
-            }
 
-            if (!(x_right < 0) && !(x_right > mapArray[0].length - 1)) {
+            if (!(x_right < 0) && !(x_right > mapArray[0].length - 1))
                 visibleTiles.push({ y: y, x: x_right });
-            }
         }
     }
 
@@ -64,6 +60,7 @@ const setVisibleTiles = (radius = 1) => {
     });
 };
 
+//possibly refactor so it can queue up multiple messages easily
 const logAction = (action) => {
     let newText = document.createElement("div");
     newText.classList.add("log-text");
@@ -248,7 +245,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.addEventListener("keyup", (event) => {
-    event.key === lastKey ? (keyDown = false) : "";
+    if (event.key === lastKey) keyDown = false;
 });
 
 buttonLeft.addEventListener("click", (event) => {

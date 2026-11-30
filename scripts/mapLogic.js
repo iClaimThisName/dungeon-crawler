@@ -82,10 +82,7 @@ const createPath = () => {
     let isFirstMove = true;
     let dir;
     let lastSpot;
-    let currentTile = {
-        y: exitCoords.y,
-        x: exitCoords.x,
-    };
+    let currentTile = { y: exitCoords.y, x: exitCoords.x };
     let furthest = {};
     let diffScore;
     let tileAmount = Math.floor(
@@ -94,18 +91,10 @@ const createPath = () => {
     console.log("required path tiles: " + tileAmount);
 
     const setLastSpot = () => {
-        if (dir === "left") {
-            return "right";
-        }
-        if (dir === "right") {
-            return "left";
-        }
-        if (dir === "up") {
-            return "down";
-        }
-        if (dir === "down") {
-            return "up";
-        }
+        if (dir === "left") return "right";
+        if (dir === "right") return "left";
+        if (dir === "up") return "down";
+        if (dir === "down") return "up";
     };
 
     const setDir = () => {
@@ -136,11 +125,10 @@ const createPath = () => {
                 adjacentTile(dir, currentTile) === undefined
             );
         } else {
-            exitCoords.y === 0 ? (dir = "down") : "";
-            exitCoords.y === mapArray.length - 1 ? (dir = "up") : "";
-            exitCoords.x === 0 ? (dir = "right") : "";
-            exitCoords.x === mapArray[0].length - 1 ? (dir = "left") : "";
-
+            if (exitCoords.y === 0) dir = "down";
+            if (exitCoords.y === mapArray.length - 1) dir = "up";
+            if (exitCoords.x === 0) dir = "right";
+            if (exitCoords.x === mapArray[0].length - 1) dir = "left";
             isFirstMove = false;
         }
     };
@@ -205,9 +193,7 @@ const createPath = () => {
     const fillWalls = () => {
         mapArray.forEach((row) => {
             for (tile in row) {
-                if (row[tile] === emptyTile) {
-                    row[tile] = wallTile;
-                }
+                if (row[tile] === emptyTile) row[tile] = wallTile;
             }
         });
     };
