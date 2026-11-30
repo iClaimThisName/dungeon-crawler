@@ -203,15 +203,13 @@ const createPath = () => {
     };
 
     const fillWalls = () => {
-        for (element in mapArray) {
-            let currentRow = element;
-
-            for (element in mapArray[currentRow]) {
-                if (mapArray[currentRow][element] === emptyTile) {
-                    mapArray[currentRow][element] = wallTile;
+        mapArray.forEach((row) => {
+            for (tile in row) {
+                if (row[tile] === emptyTile) {
+                    row[tile] = wallTile;
                 }
             }
-        }
+        });
     };
 
     placeTiles();

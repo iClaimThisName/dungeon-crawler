@@ -111,6 +111,7 @@ const updateSteps = () => {
     stepCounter.textContent = "steps taken: " + steps;
 };
 
+//This needs a huge refactor
 const movePlayer = (dir) => {
     if (!gameWon) {
         switch (dir) {
@@ -205,10 +206,11 @@ const movePlayer = (dir) => {
         }
 
         mapArray[pos.y][pos.x] = player;
+
+        //refactor so it doesn't have to be printed every time
         printMap();
         setVisibleTiles();
         updateSteps();
-        console.log("steps taken: " + steps);
     }
 };
 
