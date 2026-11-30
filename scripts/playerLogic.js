@@ -24,41 +24,46 @@ const setWin = () => {
     gameWon = true;
 };
 
-const setVisibleTiles = () => {
+const setVisibleTiles = (radius = 2) => {
+    const visibleTiles = [];
+    let range;
+
     const getChildNum = (rows, items) => {
         const childNum =
             Number(mapArray[0].length) * Number(rows) + Number(items);
         return childNum;
     };
 
-    const tiles = [
-        [pos.y, pos.x],
-        //direct connection
-        [pos.y, pos.x - 1],
-        [pos.y, pos.x + 1],
-        [pos.y - 1, pos.x],
-        [pos.y + 1, pos.x],
-        //corners
-        [pos.y - 1, pos.x - 1, "corner"],
-        [pos.y - 1, pos.x + 1, "corner"],
-        [pos.y + 1, pos.x - 1, "corner"],
-        [pos.y + 1, pos.x + 1, "corner"],
-    ];
+    for (let row = 0; row <= radius * 2; row++) {
+        let y = pos.y - radius + row;
+        range = row <= radius ? (range = row) : (range += -1);
 
-    for (element in tiles) {
-        let thisTile = tiles[element];
+        for (let column = 0; column <= range; column++) {
+            let x_left = pos.x - range + column;
+            let x_right = pos.x + range - column;
 
-        //out of bounds check
-        if (
-            thisTile[0] > mapArray.length - 1 ||
-            thisTile[0] < 0 ||
-            thisTile[1] > mapArray[0].length - 1 ||
-            thisTile[1] < 0
-        ) {
-            continue;
+            if (y < 0 || y > mapArray.length - 1) {
+                continue;
+            }
+
+            if (!(x_left < 0) && !(x_left > mapArray[0].length - 1)) {
+                visibleTiles.push({ y: y, x: x_left });
+            }
+
+            if (!(x_right < 0) && !(x_right > mapArray[0].length - 1)) {
+                visibleTiles.push({ y: y, x: x_right });
+            }
         }
+    }
 
-        //set color of tile
+    console.log(visibleTiles);
+
+    visibleTiles.forEach((tile) => {
+        map.children[getChildNum(tile.y, tile.x)].style.color = colorMain;
+        map.children[getChildNum(tile.y, tile.x)].style.zIndex = 2;
+    });
+
+    /* //set color of tile
         if (thisTile[0] === pos.y && thisTile[1] === pos.x) {
             map.children[getChildNum(thisTile[0], thisTile[1])].style.color =
                 colorMain;
@@ -81,12 +86,7 @@ const setVisibleTiles = () => {
             map.children[getChildNum(thisTile[0], thisTile[1])].style.zIndex =
                 2;
             continue;
-        }
-
-        map.children[getChildNum(thisTile[0], thisTile[1])].style.color =
-            colorSecondary;
-        map.children[getChildNum(thisTile[0], thisTile[1])].style.zIndex = 2;
-    }
+        } */
 };
 
 const logAction = (action) => {
