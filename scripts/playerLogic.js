@@ -34,15 +34,15 @@ const setVisibleTiles = () => {
     const tiles = [
         [pos.y, pos.x],
         //direct connection
-        [pos.y, pos.y - 1],
-        [pos.y, pos.y + 1],
-        [pos.y - 1, pos.y],
-        [pos.y + 1, pos.y],
+        [pos.y, pos.x - 1],
+        [pos.y, pos.x + 1],
+        [pos.y - 1, pos.x],
+        [pos.y + 1, pos.x],
         //corners
-        [pos.y - 1, pos.y - 1, "corner"],
-        [pos.y - 1, pos.y + 1, "corner"],
-        [pos.y + 1, pos.y - 1, "corner"],
-        [pos.y + 1, pos.y + 1, "corner"],
+        [pos.y - 1, pos.x - 1, "corner"],
+        [pos.y - 1, pos.x + 1, "corner"],
+        [pos.y + 1, pos.x - 1, "corner"],
+        [pos.y + 1, pos.x + 1, "corner"],
     ];
 
     for (element in tiles) {

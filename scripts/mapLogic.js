@@ -65,19 +65,6 @@ const createExit = () => {
     mapArray[exitCoords.y][exitCoords.x] = exitTile;
 };
 
-/* const isWall = (direction, y, x) => {
-    switch (direction) {
-        case "left":
-            return mapArray[y][x - 1] === wallTile ? true : false;
-        case "right":
-            return mapArray[y][x + 1] === wallTile ? true : false;
-        case "up":
-            return mapArray[y - 1][x] === wallTile ? true : false;
-        case "down":
-            return mapArray[y + 1][x] === wallTile ? true : false;
-    }
-}; */
-
 const adjacentTile = (direction, tile) => {
     switch (direction) {
         case "left":
@@ -90,35 +77,6 @@ const adjacentTile = (direction, tile) => {
             return mapArray[tile.y + 1][tile.x];
     }
 };
-
-/* const isExit = (direction, y, x) => {
-    switch (direction) {
-        case "left":
-            if (mapArray[y][x - 1] === exitTile) {
-                return true;
-            } else {
-                return false;
-            }
-        case "right":
-            if (mapArray[y][x + 1] === exitTile) {
-                return true;
-            } else {
-                return false;
-            }
-        case "up":
-            if (mapArray[y - 1][x] === exitTile) {
-                return true;
-            } else {
-                return false;
-            }
-        case "down":
-            if (mapArray[y + 1][x] === exitTile) {
-                return true;
-            } else {
-                return false;
-            }
-    }
-}; */
 
 const createPath = () => {
     let isFirstMove = true;
