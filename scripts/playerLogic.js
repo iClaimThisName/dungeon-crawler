@@ -24,7 +24,7 @@ const setWin = () => {
     gameWon = true;
 };
 
-const setVisibleTiles = (radius = 2) => {
+const setVisibleTiles = (radius = 1) => {
     const visibleTiles = [];
     let range;
 
@@ -56,37 +56,12 @@ const setVisibleTiles = (radius = 2) => {
         }
     }
 
-    console.log(visibleTiles);
-
+    //TODO !!!! Change this so tiles get a color based on the range (maybe use opacity?)
+    //maybe use opacity? opacity = 1 - (1/(radius + 1) * dist
     visibleTiles.forEach((tile) => {
         map.children[getChildNum(tile.y, tile.x)].style.color = colorMain;
         map.children[getChildNum(tile.y, tile.x)].style.zIndex = 2;
     });
-
-    /* //set color of tile
-        if (thisTile[0] === pos.y && thisTile[1] === pos.x) {
-            map.children[getChildNum(thisTile[0], thisTile[1])].style.color =
-                colorMain;
-            map.children[getChildNum(thisTile[0], thisTile[1])].style.zIndex =
-                2;
-            continue;
-        }
-
-        if (thisTile[0] === exitCoords.y && thisTile[1] === exitCoords.x) {
-            map.children[getChildNum(thisTile[0], thisTile[1])].style.color =
-                colorMain;
-            map.children[getChildNum(thisTile[0], thisTile[1])].style.zIndex =
-                2;
-            continue;
-        }
-
-        if (thisTile[2] === "corner") {
-            map.children[getChildNum(thisTile[0], thisTile[1])].style.color =
-                colorTertiary;
-            map.children[getChildNum(thisTile[0], thisTile[1])].style.zIndex =
-                2;
-            continue;
-        } */
 };
 
 const logAction = (action) => {
