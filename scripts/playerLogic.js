@@ -18,13 +18,6 @@ const colorMain = "#8afc73";
 const colorSecondary = "#52b23f";
 const colorTertiary = "#206811";
 
-const setWin = () => {
-    printMap();
-    setVisibleTiles();
-    logAction("win");
-    gameWon = true;
-};
-
 const getChildNum = (row, item) => {
     const childNum = Number(mapArray[0].length) * Number(row) + Number(item);
     return childNum;
@@ -117,100 +110,34 @@ const updateSteps = () => {
     stepCounter.textContent = "steps taken: " + steps;
 };
 
-//This needs a huge refactor
 const movePlayer = (dir) => {
     const oldPos = { y: pos.y, x: pos.x };
 
-    if (!gameWon) {
-        switch (dir) {
-            case "start":
-                mapArray[pos.y][pos.x] = player;
-                logAction("start");
-                break;
+    if (dir === "start") {
+        mapArray[pos.y][pos.x] = player;
+        logAction("start");
+    } else if (!gameWon) {
+        if (adjacentTile(dir, pos) == wallTile) {
+            logAction("object");
+        } else {
+            mapArray[pos.y][pos.x] = pathTile;
+            steps++;
+            logAction(dir);
 
-            case "left":
-                if (adjacentTile(dir, pos) == wallTile) {
-                    logAction("object");
-                    break;
-                }
-
-                if (adjacentTile(dir, pos) == exitTile) {
-                    mapArray[pos.y][pos.x] = pathTile;
+            switch (dir) {
+                case "left":
                     pos.x = pos.x - 1;
-                    steps++;
-                    logAction(dir);
-                    setWin();
                     break;
-                }
-
-                mapArray[pos.y][pos.x] = pathTile;
-                pos.x = pos.x - 1;
-                steps++;
-                logAction(dir);
-                break;
-
-            case "right":
-                if (adjacentTile(dir, pos) == wallTile) {
-                    logAction("object");
-                    break;
-                }
-
-                if (adjacentTile(dir, pos) == exitTile) {
-                    mapArray[pos.y][pos.x] = pathTile;
+                case "right":
                     pos.x = pos.x + 1;
-                    steps++;
-                    logAction(dir);
-                    setWin();
                     break;
-                }
-
-                mapArray[pos.y][pos.x] = pathTile;
-                pos.x = pos.x + 1;
-                steps++;
-                logAction(dir);
-                break;
-
-            case "up":
-                if (adjacentTile(dir, pos) == wallTile) {
-                    logAction("object");
-                    break;
-                }
-
-                if (adjacentTile(dir, pos) == exitTile) {
-                    mapArray[pos.y][pos.x] = pathTile;
+                case "up":
                     pos.y = pos.y - 1;
-                    steps++;
-                    logAction(dir);
-                    setWin();
                     break;
-                }
-
-                mapArray[pos.y][pos.x] = pathTile;
-                pos.y = pos.y - 1;
-                steps++;
-                logAction(dir);
-                break;
-
-            case "down":
-                if (adjacentTile(dir, pos) == wallTile) {
-                    logAction("object");
-                    break;
-                }
-
-                if (adjacentTile(dir, pos) == exitTile) {
-                    mapArray[pos.y][pos.x] = pathTile;
+                case "down":
                     pos.y = pos.y + 1;
-                    steps++;
-                    logAction(dir);
-                    setWin();
                     break;
-                }
-
-                mapArray[pos.y][pos.x] = pathTile;
-                pos.y = pos.y + 1;
-                steps++;
-                logAction(dir);
-                break;
+            }
         }
 
         if (!(oldPos.y === pos.y && oldPos.x === pos.x)) {
@@ -223,6 +150,11 @@ const movePlayer = (dir) => {
 
         setVisibleTiles();
         updateSteps();
+
+        if (pos.y == exitCoords.y && pos.x == exitCoords.x) {
+            logAction("win");
+            gameWon = true;
+        }
     }
 };
 
