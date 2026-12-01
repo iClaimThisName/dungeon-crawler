@@ -24,7 +24,7 @@ const setWin = () => {
     gameWon = true;
 };
 
-const setVisibleTiles = (radius = 1) => {
+const setVisibleTiles = (radius = 2) => {
     const visibleTiles = [];
     let range;
 
@@ -52,11 +52,13 @@ const setVisibleTiles = (radius = 1) => {
         }
     }
 
-    //TODO !!!! Change this so tiles get a color based on the range (maybe use opacity?)
-    //maybe use opacity? opacity = 1 - (1/(radius + 1) * dist
     visibleTiles.forEach((tile) => {
-        map.children[getChildNum(tile.y, tile.x)].style.color = colorMain;
-        map.children[getChildNum(tile.y, tile.x)].style.zIndex = 2;
+        let child = map.children[getChildNum(tile.y, tile.x)];
+        let distance = Math.abs(tile.y - pos.y) + Math.abs(tile.x - pos.x);
+
+        child.style.color = colorMain;
+        child.style.zIndex = 2;
+        child.style.opacity = 1 - distance * (1 / (radius + 1));
     });
 };
 
