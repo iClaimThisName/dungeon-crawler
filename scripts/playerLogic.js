@@ -1,6 +1,7 @@
 let pos = startCoords;
 let gameWon = false;
 let steps = 0;
+let visibleTiles = [];
 
 let lastKey;
 let keyDown;
@@ -24,15 +25,21 @@ const setWin = () => {
     gameWon = true;
 };
 
+const getChildNum = (row, item) => {
+    const childNum = Number(mapArray[0].length) * Number(row) + Number(item);
+    return childNum;
+};
+
 const setVisibleTiles = (radius = 2) => {
-    const visibleTiles = [];
     let range;
 
-    const getChildNum = (rows, items) => {
-        const childNum =
-            Number(mapArray[0].length) * Number(rows) + Number(items);
-        return childNum;
-    };
+    visibleTiles.forEach((tile) => {
+        let child = map.children[getChildNum(tile.y, tile.x)];
+        child.style.color = "black";
+        child.style.zIndex = 0;
+    });
+
+    visibleTiles = [];
 
     for (let row = 0; row <= radius * 2; row++) {
         let y = pos.y - radius + row;
@@ -112,6 +119,8 @@ const updateSteps = () => {
 
 //This needs a huge refactor
 const movePlayer = (dir) => {
+    const oldPos = { y: pos.y, x: pos.x };
+
     if (!gameWon) {
         switch (dir) {
             case "start":
@@ -204,10 +213,14 @@ const movePlayer = (dir) => {
                 break;
         }
 
-        mapArray[pos.y][pos.x] = player;
+        if (!(oldPos.y === pos.y && oldPos.x === pos.x)) {
+            map.children[getChildNum(oldPos.y, oldPos.x)].textContent =
+                pathTile;
+        }
 
-        //refactor so it doesn't have to be printed every time
-        printMap();
+        mapArray[pos.y][pos.x] = player;
+        map.children[getChildNum(pos.y, pos.x)].textContent = player;
+
         setVisibleTiles();
         updateSteps();
     }
